@@ -31,6 +31,9 @@ public class PostulanteService {
                     throw new DuplicateEmailException("Ya existe una candidatura con este correo");
                 });
         postulante.setId(null);
+        if (postulante.getTelefono() == null) {
+            postulante.setTelefono("");
+        }
         if (postulante.getEstado() == null) {
             postulante.setEstado(EstadoPostulante.POSTULADA);
         }
@@ -51,7 +54,7 @@ public class PostulanteService {
 
         existente.setNombre(datosNuevos.getNombre());
         existente.setCorreo(datosNuevos.getCorreo());
-        existente.setTelefono(datosNuevos.getTelefono());
+        existente.setTelefono(datosNuevos.getTelefono() != null ? datosNuevos.getTelefono() : "");
         existente.setArea(datosNuevos.getArea());
         existente.setAniosExperiencia(datosNuevos.getAniosExperiencia());
         existente.setResumenExperiencia(datosNuevos.getResumenExperiencia());
@@ -70,7 +73,11 @@ public class PostulanteService {
     }
 
     public void eliminar(Long id) {
-        Postulante postulante = obtenerPorId(id);
+        Postulante postulante = obtenerPostulanteId(id);
         postulanteRepository.delete(postulante);
+    }
+
+    private Postulante obtenerPostulanteId(Long id) {
+        return obtenerPorId(id);
     }
 }
